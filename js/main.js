@@ -26,6 +26,14 @@
   navLinks.forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
+  // Logo and "Back to top": go all the way to the top of the page
+  document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    setMenu(false);
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  }));
+
   // Language bars fill when visible
   const fillBars = (el) => {
     el.querySelectorAll(".lang-bar span").forEach((bar) => { bar.style.width = bar.dataset.width; });
